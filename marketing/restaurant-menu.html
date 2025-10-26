@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Maison Restaurant Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-color: #faf8f3;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        .menu-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Header */
+        .menu-header {
+            text-align: center;
+            border-bottom: 2px solid #d4a574;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        .restaurant-name {
+            font-family: 'Lora', serif;
+            font-size: 3.5rem;
+            color: #2c1810;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .restaurant-tagline {
+            font-size: 1.1rem;
+            color: #8b6f47;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .restaurant-info {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* About Section */
+        .about-section {
+            background: linear-gradient(135deg, #f5f0e8 0%, #faf8f3 100%);
+            padding: 25px;
+            border-left: 4px solid #d4a574;
+            margin-bottom: 40px;
+        }
+
+        .about-section h3 {
+            font-family: 'Lora', serif;
+            color: #2c1810;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .about-section p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            margin-bottom: 50px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-family: 'Lora', serif;
+            font-size: 2.2rem;
+            color: #2c1810;
+            margin-bottom: 10px;
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: #d4a574;
+        }
+
+        .section-description {
+            color: #666;
+            font-style: italic;
+            margin-top: 20px;
+        }
+
+        /* Menu Items */
+        .menu-items {
+            display: grid;
+            gap: 25px;
+        }
+
+        .menu-item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 15px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #e0d5c7;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-header {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .item-name {
+            font-family: 'Lora', serif;
+            font-size: 1.2rem;
+            color: #2c1810;
+            font-weight: 600;
+        }
+
+        .item-badges {
+            display: flex;
+            gap: 5px;
+        }
+
+        .badge {
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        .item-description {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .item-ingredients {
+            color: #8b6f47;
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        .item-price {
+            font-family: 'Lora', serif;
+            font-size: 1.3rem;
+            color: #d4a574;
+            font-weight: 600;
+            align-self: flex-start;
+        }
+
+        /* Special Highlights */
+        .chef-special {
+            background: linear-gradient(135deg, #fff9f0 0%, #ffffff 100%);
+            padding: 20px;
+            border-left: 3px solid #d4a574;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .chef-badge {
+            display: inline-block;
+            background: #d4a574;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        /* Photo Placeholders */
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .photo-placeholder {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #e8dcc5 0%, #f5ede0 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            border: 2px solid #d4a574;
+        }
+
+        /* Footer */
+        .menu-footer {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #d4a574;
+            text-align: center;
+        }
+
+        .social-section {
+            margin-bottom: 20px;
+        }
+
+        .social-section h4 {
+            font-family: 'Lora', serif;
+            color: #2c1810;
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .footer-note {
+            color: #999;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .menu-container {
+                box-shadow: none;
+                padding: 30px;
+            }
+
+            .menu-section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-container">
+        <!-- Header -->
+        <div class="menu-header">
+            <h1 class="restaurant-name">La Maison</h1>
+            <p class="restaurant-tagline">Fine French Cuisine Since 1987</p>
+            <div class="restaurant-info">
+                <p>123 Gourmet Avenue, San Francisco, CA 94102</p>
+                <p>(415) 555-7890 | reservations@lamaison.com</p>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <div class="about-section">
+            <h3>Our Story</h3>
+            <p>At La Maison, we celebrate the art of French gastronomy with a modern twist. Our chef, Pierre Dubois, brings over 30 years of culinary expertise, sourcing the finest local ingredients to create unforgettable dining experiences. Each dish is crafted with passion, tradition, and innovation.</p>
+        </div>
+
+        <!-- Featured Photos -->
+        <div class="featured-grid">
+            <div class="photo-placeholder">🍽️</div>
+            <div class="photo-placeholder">🥘</div>
+            <div class="photo-placeholder">🍷</div>
+        </div>
+
+        <!-- Appetizers -->
+        <div class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">Appetizers</h2>
+                <p class="section-description">Start your journey with our exquisite starters</p>
+            </div>
+
+            <div class="menu-items">
+                <div class="menu-item chef-special">
+                    <div class="item-details">
+                        <span class="chef-badge">Chef's Special</span>
+                        <div class="item-header">
+                            <h3 class="item-name">French Onion Soup Gratinée</h3>
+                            <div class="item-badges">
+                                <span class="badge">🌿</span>
+                            </div>
+                        </div>
+                        <p class="item-description">Slow-caramelized onions in rich beef broth, topped with crusty bread and melted Gruyère cheese</p>
+                        <p class="item-ingredients">Vidalia onions, beef stock, Gruyère, baguette, thyme</p>
+                    </div>
+                    <div class="item-price">$14</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="item-header">
+                            <h3 class="item-name">Escargots de Bourgogne</h3>
+                        </div>
+                        <p class="item-description">Burgundy snails baked in garlic-parsley butter, served with artisan bread</p>
+                        <p class="item-ingredients">Helix snails, garlic, parsley, butter, white wine</p>
+                    </div>
+                    <div class="item-price">$18</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="item-header">
+                            <h3 class="item-name">Foie Gras Terrine</h3>
+                        </div>
+                        <p class="item-description">Silky duck foie gras terrine with fig compote and toasted brioche</p>
+                        <p class="item-ingredients">Duck foie gras, figs, cognac, brioche</p>
+                    </div>
+                    <div class="item-price">$26</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="item-header">
+                            <h3 class="item-name">Salade Niçoise</h3>
+                            <div class="item-badges">
+                                <span class="badge">🌿</span>
+                                <span class="badge">🌾</span>
+                            </div>
+                        </div>
+                        <p class="item-description">Fresh tuna, hard-boiled eggs, Niçoise olives, green beans, and tomatoes</p>
+                        <p class="item-ingredients">Seared tuna, haricots verts, olives, eggs, tomatoes</p>
+                    </div>
+                    <div class="item-price">$16</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Courses -->
+        <div class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">Main Courses</h2>
+                <p class="section-description">Entrées prepared with mastery and care</p>
+            </div>
+
+            <div class="menu-items">
+                <div class="menu-item chef-special">
+                    <div class="item-details">
+                        <span class="chef-badge">Chef's Special</span>
+                        <div class="item-header">
+                            <h3 class="item-name">Bœuf Bourguignon</h3>
+                        </div>
+                        <p class="item-description">Tender beef braised in red wine with pearl onions, mushrooms, and bacon lardons</p>
+                        <p class="item-ingredients">Wagyu beef, Burgundy wine, mushrooms, pearl onions, bacon</p>
+                    </div>
+                    <div class="item-price">$42</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="item-header">
+                            <h3 class="item-name">Coq au Vin</h3>
+                        </div>
+                        <p class="item-description">Free-range chicken braised with wine, mushrooms, and aromatic vegetables</p>
+                        <p class="item-ingredients">Free-range chicken, red wine, mushrooms, bacon, carrots</p>
+                    </div>
+                    <div class="item-price">$34</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="item-header">
+                            <h3 class="item-name">Dover Sole Meunière</h3>
+                            <span class="badge">🌾</span>
+                        </div>
+                        <p class="item-description">Pan-fried Dover sole in brown butter sauce with capers and lemon</p>
+                        <p class="item-ingredients">Dover sole, butter, lemon, capers, parsley</p>
+                    </div>
+                    <div class="item-price">$46</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="item-header">
+                            <h3 class="item-name">Duck Confit</h3>
+                        </div>
+                        <p class="item-description">Crispy duck leg confit with garlic-rosemary potatoes and seasonal vegetables</p>
+                        <p class="item-ingredients">Duck leg, duck fat, fingerling potatoes, rosemary</p>
+                    </div>
+                    <div class="item-price">$38</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="item-header">
+                            <h3 class="item-name">Ratatouille Provençale</h3>
+                            <div class="item-badges">
+                                <span class="badge">🌿</span>
+                                <span class="badge">🌾</span>
+                            </div>
+                        </div>
+                        <p class="item-description">Traditional vegetable medley with eggplant, zucchini, bell peppers, and tomatoes</p>
+                        <p class="item-ingredients">Eggplant, zucchini, peppers, tomatoes, herbs de Provence</p>
+                    </div>
+                    <div class="item-price">$28</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desserts -->
+        <div class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">Desserts</h2>
+                <p class="section-description">Sweet endings to remember</p>
+            </div>
+
+            <div class="menu-items">
+                <div class="menu-item chef-special">
+                    <div class="item-details">
+                        <span class="chef-badge">Chef's Special</span>
+                        <div class="item-header">
+                            <h3 class="item-name">Crème Brûlée</h3>
+                            <span class="badge">🌿</span>
+                        </div>
+                        <p class="item-description">Classic vanilla custard with caramelized sugar crust and fresh berries</p>
+                        <p class="item-ingredients">Vanilla bean, cream, eggs, caramelized sugar</p>
+                    </div>
+                    <div class="item-price">$12</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="item-header">
+                            <h3 class="item-name">Tarte Tatin</h3>
+                            <span class="badge">🌿</span>
+                        </div>
+                        <p class="item-description">Upside-down caramelized apple tart with vanilla bean ice cream</p>
+                        <p class="item-ingredients">Honeycrisp apples, butter, puff pastry, vanilla ice cream</p>
+                    </div>
+                    <div class="item-price">$13</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="item-header">
+                            <h3 class="item-name">Chocolate Soufflé</h3>
+                            <span class="badge">🌿</span>
+                        </div>
+                        <p class="item-description">Light and airy chocolate soufflé with Chantilly cream (please allow 20 minutes)</p>
+                        <p class="item-ingredients">Valrhona chocolate, eggs, cream, vanilla</p>
+                    </div>
+                    <div class="item-price">$14</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="item-header">
+                            <h3 class="item-name">Selection of French Cheeses</h3>
+                            <span class="badge">🌿</span>
+                        </div>
+                        <p class="item-description">Curated cheese board with Brie, Comté, Roquefort, fresh fruit, and honeycomb</p>
+                        <p class="item-ingredients">Artisan cheeses, seasonal fruits, honeycomb, walnuts</p>
+                    </div>
+                    <div class="item-price">$18</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="menu-footer">
+            <div class="social-section">
+                <h4>Follow Our Culinary Journey</h4>
+                <p class="social-links">
+                    @LaMaisonSF | #LaMaisonExperience
+                </p>
+            </div>
+
+            <p class="footer-note">
+                <strong>Dietary Indicators:</strong> 🌿 Vegetarian | 🌾 Gluten-Free | 🌶️ Spicy<br>
+                Please inform your server of any allergies or dietary restrictions.<br>
+                Menu items and prices subject to change. A 20% gratuity may be added for parties of 6 or more.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

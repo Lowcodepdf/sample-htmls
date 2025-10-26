@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LowCodePDF Sample HTML Pages</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .category-title {
+            color: white;
+            font-size: 1.8em;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .card h3 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            font-size: 0.85em;
+            color: #555;
+            margin-right: 5px;
+            margin-top: 5px;
+        }
+
+        .badge.featured {
+            background: #ffd700;
+            color: #333;
+        }
+
+        .badge.charts {
+            background: #667eea;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        footer a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>LowCodePDF Samples</h1>
+            <p class="subtitle">12 Professional HTML Templates for PDF Generation</p>
+        </header>
+
+        <h2 class="category-title">Business Documents</h2>
+        <div class="grid">
+            <a href="business/receipt.html" class="card">
+                <h3>Digital Product Receipt</h3>
+                <p>Modern e-commerce receipt with QR code tracking, itemized pricing, and clean minimalist design.</p>
+                <span class="badge featured">Featured</span>
+                <span class="badge">Grid Layout</span>
+                <span class="badge">QR Code</span>
+            </a>
+
+            <a href="business/conference-badge.html" class="card">
+                <h3>Conference Badge</h3>
+                <p>Printable event badge template with role indicators, QR check-in, and 4x6 inch format.</p>
+                <span class="badge">Print Ready</span>
+                <span class="badge">QR Code</span>
+            </a>
+
+            <a href="business/certificate.html" class="card">
+                <h3>Certificate of Achievement</h3>
+                <p>Elegant certificate with ornamental borders, digital signatures, and verification QR code.</p>
+                <span class="badge featured">Featured</span>
+                <span class="badge">Formal Design</span>
+            </a>
+        </div>
+
+        <h2 class="category-title">Data Reports & Analytics</h2>
+        <div class="grid">
+            <a href="reports/analytics-dashboard.html" class="card">
+                <h3>Analytics Dashboard</h3>
+                <p>Single-page dashboard with KPI cards, interactive charts, and data tables using ApexCharts.</p>
+                <span class="badge featured">Featured</span>
+                <span class="badge charts">ApexCharts</span>
+                <span class="badge">Visualizations</span>
+            </a>
+
+            <a href="reports/lab-report.html" class="card">
+                <h3>Scientific Lab Report</h3>
+                <p>Technical report template with data tables, Chart.js visualizations, and academic formatting.</p>
+                <span class="badge charts">Charts</span>
+                <span class="badge">Academic</span>
+            </a>
+
+            <a href="reports/property-listing.html" class="card">
+                <h3>Real Estate Property Listing</h3>
+                <p>Property showcase with image gallery, details table, and agent contact information.</p>
+                <span class="badge">Gallery</span>
+                <span class="badge">Luxury Design</span>
+            </a>
+        </div>
+
+        <h2 class="category-title">Marketing & Creative</h2>
+        <div class="grid">
+            <a href="marketing/restaurant-menu.html" class="card">
+                <h3>Restaurant Menu</h3>
+                <p>Multi-section menu with dietary indicators, pricing, and elegant typography.</p>
+                <span class="badge featured">Featured</span>
+                <span class="badge">Creative</span>
+            </a>
+
+            <a href="marketing/event-flyer.html" class="card">
+                <h3>Event Flyer/Poster</h3>
+                <p>Promotional poster with eye-catching design, speaker lineup, and QR ticket purchase.</p>
+                <span class="badge">8.5x11"</span>
+                <span class="badge">QR Code</span>
+            </a>
+
+            <a href="marketing/travel-itinerary.html" class="card">
+                <h3>Travel Itinerary</h3>
+                <p>Detailed travel schedule with timeline, bookings, maps, and packing checklist.</p>
+                <span class="badge">Timeline</span>
+            </a>
+        </div>
+
+        <h2 class="category-title">Technical & Educational</h2>
+        <div class="grid">
+            <a href="technical/api-docs.html" class="card">
+                <h3>API Documentation</h3>
+                <p>Technical reference with endpoint specs, code examples, and syntax highlighting.</p>
+                <span class="badge">Dark Mode</span>
+                <span class="badge">Monospace</span>
+            </a>
+
+            <a href="technical/worksheet.html" class="card">
+                <h3>Educational Worksheet</h3>
+                <p>Interactive learning worksheet with quiz questions, answer key, and grading rubric.</p>
+                <span class="badge">Print Friendly</span>
+            </a>
+
+            <a href="technical/prescription.html" class="card">
+                <h3>Medical Prescription</h3>
+                <p>Professional medical prescription form with medication table and security features.</p>
+                <span class="badge">HIPAA</span>
+                <span class="badge">Secure</span>
+            </a>
+        </div>
+
+        <footer>
+            <p>Built for <a href="https://github.com/lowcodepdf" target="_blank">LowCodePDF</a></p>
+            <p>Showcasing HTML to PDF conversion capabilities</p>
+        </footer>
+    </div>
+</body>
+</html>
